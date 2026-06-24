@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="80" viewBox="0 0 240 80" role="img" aria-labelledby="title">
+  <title id="title">Milk Diary - મિલ્ક ડાયરી</title>
+  <defs>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop offset="0" stop-color="#1e73be"/>
+      <stop offset="1" stop-color="#2fb48f"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="80" rx="10" fill="none" />
+  <g transform="translate(12,8)">
+    <g transform="translate(0,0)">
+      <circle cx="28" cy="28" r="26" fill="#eaf4ff" />
+      <g transform="translate(18,12) scale(0.9)">
+        <path d="M6 0c-1 0-2 .9-2 2v6c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V2c0-1.1-.9-2-2-2H6z" fill="url(#g)"/>
+        <rect x="3" y="4" width="8" height="2.5" rx="1" fill="#fff" opacity="0.6"/>
+      </g>
+    </g>
+    <g transform="translate(70,6)">
+      <text x="0" y="18" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="22" fill="#0b2a4a">Milk Diary</text>
+      <text x="0" y="38" font-family="'Noto Sans Gujarati', Poppins, Arial, sans-serif" font-weight="400" font-size="14" fill="#3a5068">મિલ્ક ડાયરી</text>
+    </g>
+  </g>
+</svg>

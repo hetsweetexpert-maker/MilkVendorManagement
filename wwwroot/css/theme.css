@@ -1,0 +1,54 @@
+:root{
+  --bg-start: #1e73be;
+  --bg-end: #2fb48f;
+  --card-bg: #ffffff;
+  --muted: #6c7b86;
+  --primary: #2f6db1;
+  --primary-contrast: #fff;
+}
+
+html,body{height:100%;}
+body{
+  margin:0;
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Gujarati', 'Helvetica', Arial;
+  background: linear-gradient(135deg,var(--bg-start),var(--bg-end));
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  color:#102a43;
+}
+
+.site-header{padding:18px 0;}
+.site-logo{height:48px;}
+
+.site-header .container{display:flex;justify-content:center;align-items:center}
+
+.app-shell{
+  min-height: calc(100vh - 120px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+
+.card-creative{
+  width:420px;
+  background:var(--card-bg);
+  border-radius:12px;
+  box-shadow:0 12px 30px rgba(14,30,37,0.16);
+  padding:28px;
+}
+
+.card-creative h1{font-size:22px;margin-bottom:6px;font-weight:700;color:#12263a}
+.card-creative .muted{color:var(--muted);font-size:13px}
+
+.form-control{border-radius:8px;padding:14px 16px}
+.btn-primary{background:linear-gradient(180deg,var(--primary),#1b5ea0);border:none;border-radius:8px;padding:12px 18px;color:var(--primary-contrast);font-weight:600}
+
+/* Responsive tweaks */
+@media (max-width:576px){
+  .card-creative{width:92%;padding:18px}
+  .site-logo{height:40px}
+}
+
+/* Gujarati specific utility */
+.gujarati{font-family:'Noto Sans Gujarati', 'Poppins', sans-serif}

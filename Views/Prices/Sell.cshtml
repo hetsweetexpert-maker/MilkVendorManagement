@@ -1,0 +1,27 @@
+@model PriceSettingsViewModel
+@{
+    ViewData["Title"] = "Sell Prices";
+}
+<div class="page-title">💵 Sell Prices / વેચાણ ભાવ</div>
+<div class="mobile-card">
+    <form asp-action="Sell" method="post">
+        <div class="mb-4">
+            <label asp-for="GoldPrice" class="form-label">🏅 Gold / ગોલ્ડ (₹/L)</label>
+            <input asp-for="GoldPrice" class="form-control" />
+        </div>
+        <div class="mb-4">
+            <label asp-for="BuffaloPrice" class="form-label">🐃 Buffalo / ભેંસ (₹/L)</label>
+            <input asp-for="BuffaloPrice" class="form-control" />
+        </div>
+        <div class="mb-4">
+            <label asp-for="CowPrice" class="form-label">🐄 Cow / ગાય (₹/L)</label>
+            <input asp-for="CowPrice" class="form-control" />
+        </div>
+        <div class="mb-4">
+            <label asp-for="OtherPrice" class="form-label">🥛 Others / અન્ય (₹/L)</label>
+            <input asp-for="OtherPrice" class="form-control" />
+        </div>
+        <button class="btn btn-primary w-100">Save Sell Prices / સેવ કરો</button>
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

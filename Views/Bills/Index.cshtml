@@ -1,0 +1,14 @@
+@model BillRequestViewModel
+@{
+    ViewData["Title"] = "Generate Bill";
+}
+<div class="form-shell">
+    <h1 class="h4 mb-3">Generate Monthly Bill</h1>
+    <form asp-action="Generate" method="post" class="row g-3">
+        <div class="col-md-5"><label asp-for="CustomerId" class="form-label"></label><select asp-for="CustomerId" asp-items="Model.Customers" class="form-select"><option value="">Select customer</option></select></div>
+        <div class="col-md-3"><label asp-for="Month" class="form-label"></label><input asp-for="Month" class="form-control" /></div>
+        <div class="col-md-3"><label asp-for="Year" class="form-label"></label><input asp-for="Year" class="form-control" /></div>
+        <div class="col-md-1 d-flex align-items-end"><button class="btn btn-primary w-100">Go</button></div>
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

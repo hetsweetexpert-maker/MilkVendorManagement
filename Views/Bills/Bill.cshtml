@@ -1,0 +1,46 @@
+@model BillViewModel
+@{
+    ViewData["Title"] = "Bill";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Monthly Bill</h1>
+    <div class="d-flex gap-2">
+        <button class="btn btn-outline-primary" onclick="window.print()">Print</button>
+        <form asp-action="Pdf" method="post">
+            <input asp-for="CustomerId" type="hidden" /><input asp-for="Month" type="hidden" /><input asp-for="Year" type="hidden" />
+            <button class="btn btn-primary">PDF Download</button>
+        </form>
+    </div>
+</div>
+<div class="form-shell">
+    <div class="row mb-3">
+        <div class="col-md-8">
+            <h2 class="h5">@Model.CustomerName</h2>
+            <div>@Model.Mobile</div>
+            <div>@Model.Address</div>
+        </div>
+        <div class="col-md-4 text-md-end">
+            <strong>Month:</strong> @Model.Month/@Model.Year
+        </div>
+    </div>
+    <table class="table table-bordered">
+        <thead><tr><th>Category</th><th>Qty</th><th>Amount</th></tr></thead>
+        <tbody>
+            <tr><td>Gold Milk</td><td>@Model.GoldQty</td><td>@Model.GoldAmount.ToString("0.00")</td></tr>
+            <tr><td>Cow Milk</td><td>@Model.CowQty</td><td>@Model.CowAmount.ToString("0.00")</td></tr>
+            <tr><td>Buffalo Milk</td><td>@Model.BuffaloQty</td><td>@Model.BuffaloAmount.ToString("0.00")</td></tr>
+            <tr><td>Other Milk</td><td>@Model.OtherQty</td><td>@Model.OtherAmount.ToString("0.00")</td></tr>
+        </tbody>
+        <tfoot><tr><th>Total Milk Quantity</th><th>@Model.TotalMilkQuantity</th><th>@Model.MilkAmount.ToString("0.00")</th></tr></tfoot>
+    </table>
+    <div class="row justify-content-end">
+        <div class="col-md-5">
+            <table class="table">
+                <tr><th>Previous Balance</th><td class="text-end">@Model.PreviousBalance.ToString("0.00")</td></tr>
+                <tr><th>Debit</th><td class="text-end">@Model.Debit.ToString("0.00")</td></tr>
+                <tr><th>Credit</th><td class="text-end">@Model.Credit.ToString("0.00")</td></tr>
+                <tr><th>Final Amount</th><td class="text-end fw-bold">@Model.FinalAmount.ToString("0.00")</td></tr>
+            </table>
+        </div>
+    </div>
+</div>

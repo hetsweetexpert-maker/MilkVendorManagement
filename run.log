@@ -1,0 +1,3 @@
+Database migration/seed skipped: Failed to generate SSPI context.
+warn: Microsoft.AspNetCore.DataProtection.Repositories.EphemeralXmlRepository[50]
+      Using an in-memory repository. Keys will not be persisted to storage.

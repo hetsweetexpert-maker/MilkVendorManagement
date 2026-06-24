@@ -1,0 +1,28 @@
+@model List<Customer>
+@{
+    ViewData["Title"] = "Customers";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Customers</h1>
+    <a class="btn btn-primary" asp-action="Create">Add Customer</a>
+</div>
+<div class="table-shell table-responsive">
+    <table class="table table-striped data-table">
+        <thead><tr><th>Id</th><th>Name</th><th>Mobile</th><th>Gender</th><th>Gold</th><th>Cow</th><th>Buffalo</th><th>Other</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.CustomerId</td><td>@item.Name</td><td>@item.Mobile</td><td>@item.Gender</td>
+                <td>@item.GoldSalePrice</td><td>@item.CowSalePrice</td><td>@item.BuffaloSalePrice</td><td>@item.OtherSalePrice</td>
+                <td class="text-nowrap">
+                    <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@item.CustomerId">Edit</a>
+                    <form asp-action="Delete" asp-route-id="@item.CustomerId" method="post" class="d-inline">
+                        <button class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete customer?')">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,45 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Milk Diary";
+}
+<div class="d-flex align-items-start justify-content-between">
+    <div>
+        <div class="page-title mb-1">🥛 Milk Diary</div>
+        <div class="page-subtitle">Today's Summary / આજનો સારાંશ</div>
+    </div>
+    <div class="d-flex gap-3 pt-2 fs-2">
+        <a class="text-secondary text-decoration-none" asp-controller="Account" asp-action="ChangePassword">⚙</a>
+        <a class="text-danger text-decoration-none" asp-controller="Account" asp-action="Logout">↪</a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6">
+        <div class="mobile-card metric-card">
+            <div class="form-label">💧 Sold / વેચાણ</div>
+            <div class="metric-value">@Model.SoldLiters.ToString("0.##") L</div>
+            <div class="metric-amount">₹@Model.TodaySale.ToString("0")</div>
+        </div>
+    </div>
+    <div class="col-6">
+        <div class="mobile-card metric-card">
+            <div class="form-label">▧ Purchased / ખરીદી</div>
+            <div class="metric-value">@Model.PurchasedLiters.ToString("0.##") L</div>
+            <div class="metric-amount green">₹@Model.TodayPurchase.ToString("0")</div>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="mobile-card metric-card">
+            <div class="form-label">⌁ Profit / નફો</div>
+            <div class="metric-value text-success">₹@Model.Profit.ToString("0")</div>
+        </div>
+    </div>
+</div>
+
+<h2 class="h4 fw-bold mb-3">Quick Actions / ઝડપી ક્રિયાઓ</h2>
+<div class="row g-3">
+    <div class="col-6"><a class="quick-action primary" asp-controller="Sales" asp-action="Create"><span class="fs-2">🛒</span>Add Sale / વેચાણ</a></div>
+    <div class="col-6"><a class="quick-action success" asp-controller="Purchases" asp-action="Create"><span class="fs-2">▧</span>Add Purchase / ખરીદી</a></div>
+    <div class="col-6"><a class="quick-action" asp-controller="Ledger" asp-action="Index"><span class="fs-2">▤</span>Ledger / ખાતું</a></div>
+    <div class="col-6"><a class="quick-action" asp-controller="Bills" asp-action="Index"><span class="fs-2">▣</span>Bill / બિલ</a></div>
+</div>

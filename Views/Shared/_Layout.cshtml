@@ -1,0 +1,60 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Milk Diary</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Noto+Sans+Gujarati:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.bootstrap5.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/MilkVendorManagement.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/theme.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header text-center">
+        <div class="container">
+            <a href="/" class="navbar-brand">
+                <img src="~/images/logo.svg" alt="Milk Diary" class="site-logo" />
+            </a>
+        </div>
+    </header>
+    <main class="app-shell">
+        @RenderBody()
+    </main>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <nav class="bottom-tabs">
+            <a class="tab-item @(controller == "Dashboard" ? "active" : "")" asp-controller="Dashboard" asp-action="Index"><span>⌂</span><small>Home</small></a>
+            <a class="tab-item @(controller == "Sales" ? "active" : "")" asp-controller="Sales" asp-action="Create"><span>🛒</span><small>Sales</small></a>
+            <a class="tab-item @(controller == "Purchases" ? "active" : "")" asp-controller="Purchases" asp-action="Create"><span>▧</span><small>Purchase</small></a>
+            <a class="tab-item @(controller == "Ledger" ? "active" : "")" asp-controller="Ledger" asp-action="Index"><span>▤</span><small>Ledger</small></a>
+            <a class="tab-item @(controller == "Bills" ? "active" : "")" asp-controller="Bills" asp-action="Index"><span>▣</span><small>Bill</small></a>
+            <a class="tab-item @(controller == "Customers" ? "active" : "")" asp-controller="Customers" asp-action="Index"><span>♙</span><small>Users</small></a>
+            <a class="tab-item @(controller == "Prices" && ViewContext.RouteData.Values["action"]?.ToString() == "Sell" ? "active" : "")" asp-controller="Prices" asp-action="Sell"><span>◇</span><small>Sell ₹</small></a>
+            <a class="tab-item @(controller == "Prices" && ViewContext.RouteData.Values["action"]?.ToString() == "Buy" ? "active" : "")" asp-controller="Prices" asp-action="Buy"><span>◇◇</span><small>Buy ₹</small></a>
+        </nav>
+    }
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.bootstrap5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @if (TempData["Success"] is string success)
+    {
+        <script>Swal.fire({ icon: 'success', title: 'Done', text: '@success' });</script>
+    }
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

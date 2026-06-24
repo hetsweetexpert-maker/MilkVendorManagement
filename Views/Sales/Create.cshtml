@@ -1,0 +1,68 @@
+@model SaleEntryViewModel
+@{
+    ViewData["Title"] = "Add Sale";
+}
+<div class="page-title">🛒 Add Sale / વેચાણ ઉમેરો</div>
+<div class="mobile-card mb-4">
+    <form asp-action="Create" method="post" id="saleForm">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+            <label asp-for="CustomerId" class="form-label">Customer ID / ગ્રાહક ID</label>
+            <select asp-for="CustomerId" asp-items="Model.Customers" class="form-select"><option value="">e.g. 10, 11...</option></select>
+            <span asp-validation-for="CustomerId" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Customer Name / ગ્રાહક નામ</label>
+            <input class="form-control" value="@Model.CustomerName" placeholder="Enter ID above / ઉપર ID દાખલ કરો" disabled />
+        </div>
+        <div class="mb-3">
+            <label asp-for="Session" class="form-label">Session / સમય</label>
+            <select asp-for="Session" asp-items="Html.GetEnumSelectList<MilkSession>()" class="form-select"></select>
+        </div>
+        <input asp-for="SaleDate" type="hidden" />
+        <div class="milk-grid">
+            <div>
+                <label asp-for="GoldQty" class="form-label">🏅 Gold / ગોલ્ડ (ML)</label>
+                <input asp-for="GoldQty" class="form-control qty" data-price="@Model.GoldPrice" />
+                <div class="price-note">₹@Model.GoldPrice/L</div>
+            </div>
+            <div>
+                <label asp-for="BuffaloQty" class="form-label">🐃 Buffalo / ભેંસ (ML)</label>
+                <input asp-for="BuffaloQty" class="form-control qty" data-price="@Model.BuffaloPrice" />
+                <div class="price-note">₹@Model.BuffaloPrice/L</div>
+            </div>
+            <div>
+                <label asp-for="CowQty" class="form-label">🐄 Cow / ગાય (ML)</label>
+                <input asp-for="CowQty" class="form-control qty" data-price="@Model.CowPrice" />
+                <div class="price-note">₹@Model.CowPrice/L</div>
+            </div>
+            <div>
+                <label asp-for="OtherQty" class="form-label">🥛 Others / અન્ય (ML)</label>
+                <input asp-for="OtherQty" class="form-control qty" data-price="@Model.OtherPrice" />
+                <div class="price-note">₹@Model.OtherPrice/L</div>
+            </div>
+        </div>
+        <div class="total-strip"><span>Total / કુલ:</span>₹<strong id="saleTotal">0</strong></div>
+        <button class="btn btn-primary w-100" type="submit">Save Sale / વેચાણ સેવ કરો</button>
+    </form>
+</div>
+<h2 class="h4 fw-bold mb-3">Sales History / વેચાણ ઇતિહાસ</h2>
+<div class="mobile-card">
+    <a class="btn btn-light w-100" asp-action="Index">Open Sales History / ઇતિહાસ જુઓ</a>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function calculateSaleTotal() {
+            let total = 0;
+            $('.qty').each(function () {
+                const ml = parseFloat($(this).val()) || 0;
+                const price = parseFloat($(this).data('price')) || 0;
+                total += (ml / 1000) * price;
+            });
+            $('#saleTotal').text(Math.round(total));
+        }
+        $('.qty').on('input', calculateSaleTotal);
+        calculateSaleTotal();
+    </script>
+}

@@ -1,0 +1,57 @@
+@model PurchaseEntryViewModel
+@{
+    ViewData["Title"] = "Add Purchase";
+}
+<div class="page-title">📦 Add Purchase / ખરીદી ઉમેરો</div>
+<div class="mobile-card mb-4">
+    <form asp-action="Create" method="post">
+        <div class="mb-3">
+            <label asp-for="PurchaseDate" class="form-label">Date / તારીખ</label>
+            <input asp-for="PurchaseDate" class="form-control" type="date" />
+        </div>
+        <div class="milk-grid">
+            <div>
+                <label asp-for="GoldQty" class="form-label">🏅 Gold / ગોલ્ડ (ML)</label>
+                <input asp-for="GoldQty" class="form-control qty" data-price="@Model.GoldPrice" />
+                <div class="price-note">₹@Model.GoldPrice/L</div>
+            </div>
+            <div>
+                <label asp-for="BuffaloQty" class="form-label">🐃 Buffalo / ભેંસ (ML)</label>
+                <input asp-for="BuffaloQty" class="form-control qty" data-price="@Model.BuffaloPrice" />
+                <div class="price-note">₹@Model.BuffaloPrice/L</div>
+            </div>
+            <div>
+                <label asp-for="CowQty" class="form-label">🐄 Cow / ગાય (ML)</label>
+                <input asp-for="CowQty" class="form-control qty" data-price="@Model.CowPrice" />
+                <div class="price-note">₹@Model.CowPrice/L</div>
+            </div>
+            <div>
+                <label asp-for="OtherQty" class="form-label">🥛 Others / અન્ય (ML)</label>
+                <input asp-for="OtherQty" class="form-control qty" data-price="@Model.OtherPrice" />
+                <div class="price-note">₹@Model.OtherPrice/L</div>
+            </div>
+        </div>
+        <div class="total-strip green"><span>Total / કુલ:</span>₹<strong id="purchaseTotal">0</strong></div>
+        <button class="btn btn-success w-100">Save Purchase / ખરીદી સેવ કરો</button>
+    </form>
+</div>
+<h2 class="h4 fw-bold mb-3">Purchase History / ખરીદી ઇતિહાસ</h2>
+<div class="mobile-card">
+    <a class="btn btn-light w-100" asp-action="Index">Open Purchase History / ઇતિહાસ જુઓ</a>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function calculatePurchaseTotal() {
+            let total = 0;
+            $('.qty').each(function () {
+                const ml = parseFloat($(this).val()) || 0;
+                const price = parseFloat($(this).data('price')) || 0;
+                total += (ml / 1000) * price;
+            });
+            $('#purchaseTotal').text(Math.round(total));
+        }
+        $('.qty').on('input', calculatePurchaseTotal);
+        calculatePurchaseTotal();
+    </script>
+}
